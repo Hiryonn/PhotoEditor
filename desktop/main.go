@@ -1,4 +1,4 @@
-// PhotoEditor.exe — lanceur autonome.
+// Photo Ednid.exe — lanceur autonome.
 // Embarque l'interface (dossier app/), la sert sur 127.0.0.1 et l'ouvre
 // dans une fenêtre d'application Edge/Chrome. Fournit les dialogues de fichiers natifs.
 package main
@@ -299,13 +299,13 @@ func dataDir() string {
 		return d
 	}
 	if d := os.Getenv("LOCALAPPDATA"); d != "" {
-		return filepath.Join(d, "PhotoEditor")
+		return filepath.Join(d, "Photo Ednid")
 	}
 	d, err := os.UserConfigDir()
 	if err != nil {
 		d = os.TempDir()
 	}
-	return filepath.Join(d, "PhotoEditor")
+	return filepath.Join(d, "Photo Ednid")
 }
 
 func main() {
@@ -315,7 +315,7 @@ func main() {
 
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
-		fatal("Impossible de démarrer PhotoEditor : " + err.Error())
+		fatal("Impossible de démarrer Photo Ednid : " + err.Error())
 	}
 	host := ln.Addr().String()
 
