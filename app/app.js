@@ -1864,6 +1864,7 @@ function buildWelcome() {
     p.appendChild(b);
   });
   bindActs($('#welcome'));
+  bindActs($('.layer-btns'));
 }
 window.addEventListener('DOMContentLoaded', () => {
   buildMenus();
