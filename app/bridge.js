@@ -1,4 +1,4 @@
-/* Pont entre l'interface et PhotoEditor.exe (serveur local).
+/* Pont entre l'interface et Photo Ednid.exe (serveur local).
  * Fournit window.api : dialogues Windows natifs pour ouvrir / enregistrer. */
 (function () {
   'use strict';

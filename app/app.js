@@ -1,4 +1,4 @@
-/* PhotoEditor — éditeur d'images
+/* Photo Ednid — éditeur d'images
  * Fonctionne dans Electron (window.api) et aussi dans un navigateur (repli). */
 'use strict';
 
@@ -1290,7 +1290,7 @@ function pickFilesBrowser() {
   });
 }
 async function pickFiles() {
-  if (api) return api.openFile({ title: 'Ouvrir', filters: [{ name: 'Images et projets', extensions: [...IMG_EXT, 'pforge'] }, { name: 'Projet PhotoEditor', extensions: ['pforge'] }, { name: 'Tous les fichiers', extensions: ['*'] }] });
+  if (api) return api.openFile({ title: 'Ouvrir', filters: [{ name: 'Images et projets', extensions: [...IMG_EXT, 'pforge'] }, { name: 'Projet Photo Ednid', extensions: ['pforge'] }, { name: 'Tous les fichiers', extensions: ['*'] }] });
   return pickFilesBrowser();
 }
 async function openFiles(asLayer = false) {
@@ -1318,7 +1318,7 @@ async function openFileResult(f, asLayer = false) {
   }
 }
 async function loadProject(data, f) {
-  if (!data || data.app !== 'PhotoEditor') throw new Error('Fichier de projet invalide');
+  if (!data || data.app !== 'Photo Ednid') throw new Error('Fichier de projet invalide');
   const d = makeDoc(data.w, data.h, data.name || f.name.replace(/\.pforge$/i, ''));
   for (const ld of data.layers) {
     const l = createLayer(ld.name, data.w, data.h);
@@ -1332,7 +1332,7 @@ async function loadProject(data, f) {
 }
 function projectJSON() {
   return JSON.stringify({
-    app: 'PhotoEditor', version: 1, name: doc.name, w: doc.w, h: doc.h, active: doc.active,
+    app: 'Photo Ednid', version: 1, name: doc.name, w: doc.w, h: doc.h, active: doc.active,
     layers: doc.layers.map(l => ({ name: l.name, visible: l.visible, opacity: l.opacity, blend: l.blend, data: l.canvas.toDataURL('image/png') }))
   });
 }
@@ -1340,7 +1340,7 @@ async function saveProject(saveAs = false) {
   if (!doc) return false;
   const json = projectJSON();
   if (api) {
-    const p = await api.saveFile({ title: 'Enregistrer le projet', path: saveAs ? null : doc.path, defaultPath: doc.name + '.pforge', filters: [{ name: 'Projet PhotoEditor', extensions: ['pforge'] }], data: json, encoding: 'utf8' });
+    const p = await api.saveFile({ title: 'Enregistrer le projet', path: saveAs ? null : doc.path, defaultPath: doc.name + '.pforge', filters: [{ name: 'Projet Photo Ednid', extensions: ['pforge'] }], data: json, encoding: 'utf8' });
     if (!p) return false;
     doc.path = p; doc.name = p.split(/[\\/]/).pop().replace(/\.pforge$/i, '');
   } else downloadBlob(new Blob([json], { type: 'application/json' }), doc.name + '.pforge');
@@ -1601,7 +1601,7 @@ const MENUS = [
   ]},
   { label: 'Aide', items: [
     ['Raccourcis clavier', 'F1', showShortcuts],
-    ['À propos de PhotoEditor', '', () => showChoice('À propos', 'PhotoEditor 1.0 — éditeur d\'images de bureau.<br>Calques, modes de fusion, pinceaux, sélections, filtres, onglets, projets .pforge.', [{ id: 'ok', label: 'OK', primary: true }])]
+    ['À propos de Photo Ednid', '', () => showChoice('À propos', 'Photo Ednid 1.0 — éditeur d\'images de bureau.<br>Calques, modes de fusion, pinceaux, sélections, filtres, onglets, projets .pforge.', [{ id: 'ok', label: 'OK', primary: true }])]
   ]}
 ];
 function buildMenus() {
@@ -1816,7 +1816,7 @@ function updateStatus() {
   $('#st-msg').textContent = doc && doc.sel ? `Sélection : ${Math.round(doc.sel.w)} × ${Math.round(doc.sel.h)}` : '';
 }
 function updateTitle() {
-  const t = doc ? `${doc.name}${doc.dirty ? ' •' : ''} — PhotoEditor` : 'PhotoEditor';
+  const t = doc ? `${doc.name}${doc.dirty ? ' •' : ''} — Photo Ednid` : 'Photo Ednid';
   document.title = t; if (api) api.setTitle(t);
 }
 function refreshAll() { renderLayers(); renderHistory(); renderTabs(); updateStatus(); updateTitle(); requestRender(); }
@@ -1838,7 +1838,7 @@ function bindActs(root) {
 async function requestAppClose() {
   const dirty = docs.filter(d => d.dirty);
   if (dirty.length) {
-    const r = await showChoice('Quitter PhotoEditor', `${dirty.length} document${dirty.length > 1 ? 's ont' : ' a'} des modifications non enregistrées. Quitter quand même ?`,
+    const r = await showChoice('Quitter Photo Ednid', `${dirty.length} document${dirty.length > 1 ? 's ont' : ' a'} des modifications non enregistrées. Quitter quand même ?`,
       [{ id: 'quit', label: 'Quitter sans enregistrer' }, { id: 'cancel', label: 'Annuler', primary: true }]);
     if (r !== 'quit') return;
   }

@@ -1,15 +1,15 @@
-# PhotoEditor
+# Photo Ednid
 
 Logiciel de retouche d'image pour Windows, dans l'esprit de Photoshop / Photopea.
 
 ## Utilisation
 
-Double-clique sur **PhotoEditor.exe**. C'est tout : rien à installer, pas de Node.js.
+Double-clique sur **Photo Ednid.exe**. C'est tout : rien à installer, pas de Node.js.
 
 - Le logiciel s'ouvre dans sa propre fenêtre (il utilise le moteur de Microsoft Edge, présent sur tous les Windows 10/11).
 - Les boutons Ouvrir / Enregistrer / Exporter utilisent les vraies boîtes de dialogue de Windows.
-- Tu peux aussi glisser une image sur `PhotoEditor.exe`, ou faire clic droit sur une image → *Ouvrir avec* → PhotoEditor.
-- Tu peux déplacer l'exe où tu veux (Bureau, clé USB…). Ses réglages sont rangés dans `%LOCALAPPDATA%\PhotoEditor`.
+- Tu peux aussi glisser une image sur `Photo Ednid.exe`, ou faire clic droit sur une image → *Ouvrir avec* → Photo Ednid.
+- Tu peux déplacer l'exe où tu veux (Bureau, clé USB…). Ses réglages sont rangés dans `%LOCALAPPDATA%\Photo Ednid`.
 
 Au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » parce que l'exe n'est pas signé :
 clique sur **Informations complémentaires → Exécuter quand même**.
@@ -53,7 +53,7 @@ Appuie sur **F1** dans le logiciel pour la liste des raccourcis clavier.
 
 ```
 app/              l'interface (HTML/CSS/JS) — s'ouvre aussi directement dans un navigateur pour tester
-desktop/          le lanceur PhotoEditor.exe en Go (embarque app/, sert la page en local, dialogues Windows)
-desktop/build.bat recompile PhotoEditor.exe sous Windows (nécessite Go : https://go.dev/dl/)
+desktop/          le lanceur Photo Ednid.exe en Go (embarque app/, sert la page en local, dialogues Windows)
+desktop/build.bat recompile Photo Ednid.exe sous Windows (nécessite Go : https://go.dev/dl/)
 desktop/build.sh  idem sous Linux/macOS (ajoute aussi l'icône si Python + Pillow sont installés)
 ```
