@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 rm -rf app && cp -r ../app app
-[ -f go.mod ] || go mod init Photo Ednid >/dev/null 2>&1
+[ -f go.mod ] || go mod init photoednid >/dev/null 2>&1
 if command -v python3 >/dev/null && python3 -c "import PIL" 2>/dev/null; then python3 make_syso.py ../app/icon.png; fi
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui" -o ../Photo Ednid.exe .
-echo "Photo Ednid.exe créé"
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui" -o ../PhotoEdnid.exe .
+echo "PhotoEdnid.exe créé"
