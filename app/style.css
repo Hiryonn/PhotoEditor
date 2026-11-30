@@ -196,3 +196,35 @@ body.dragging #drop-hint { display: flex; }
 .pbar { height: 8px; background: #18181a; border-radius: 4px; overflow: hidden; }
 #bp-bar { height: 100%; width: 0; background: var(--accent); transition: width .15s; }
 .dim { color: var(--dim) !important; font-size: 11px; }
+
+/* ===== Launcher Ednid Factory : thème clair commun et compte (ednid-ui.js) ===== */
+html[data-theme="light"] {
+  --bg: #e9eaee;
+  --panel: #f6f7f9;
+  --panel2: #ffffff;
+  --line: #cfd2d9;
+  --text: #1d1f24;
+  --dim: #626570;
+}
+html[data-theme="light"] button { border-color: #c9ccd4; }
+html[data-theme="light"] button:hover,
+html[data-theme="light"] .menu.open > .mlabel,
+html[data-theme="light"] .menu > .mlabel:hover,
+html[data-theme="light"] .tool:hover,
+html[data-theme="light"] .layer-btns button:hover { background: #e1e4ea; }
+html[data-theme="light"] input, html[data-theme="light"] select, html[data-theme="light"] textarea { background: #fff; border-color: #c9ccd4; }
+html[data-theme="light"] .dropdown, html[data-theme="light"] #modal, html[data-theme="light"] #act-menu { background: #fff; border-color: #c9ccd4; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+html[data-theme="light"] .msep, html[data-theme="light"] .tsep { background: #d9dce3; }
+html[data-theme="light"] #tabs { background: #e1e3e8; }
+html[data-theme="light"] #welcome .card { border-color: #d3d6dd; box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+html[data-theme="light"] .layer, html[data-theme="light"] .arow { border-bottom-color: #e3e5ea; }
+html[data-theme="light"] .layer:hover, html[data-theme="light"] .hitem:hover, html[data-theme="light"] .arow:hover, html[data-theme="light"] .astep:hover { background: #eceef2; }
+html[data-theme="light"] .layer.active, html[data-theme="light"] .hitem.current, html[data-theme="light"] .arow.sel { background: #cfe0fb; color: var(--text); }
+html[data-theme="light"] .layer-btns { background: #eef0f3; }
+html[data-theme="light"] #modal .mh, html[data-theme="light"] #modal .mf { border-color: #e3e5ea; }
+html[data-theme="light"] .arow .acount { background: #e9eaee; }
+.ednid-account { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--dim); }
+.ednid-account.hidden { display: none; }
+.ednid-avatar { width: 18px; height: 18px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; font-size: 10px; }
+.ednid-avatar img, .ednid-avatar span { width: 100%; height: 100%; display: grid; place-items: center; object-fit: cover; }
+.ednid-name { color: var(--text); font-weight: 600; }

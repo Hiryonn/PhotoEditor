@@ -1374,7 +1374,7 @@ async function exportImage(fmtDefault = 'png') {
   const url = out.toDataURL(mime, v.q / 100);
   if (api) {
     const p = await api.saveFile({ title: 'Exporter', defaultPath: doc.name + '.' + v.fmt, filters: [{ name: v.fmt.toUpperCase(), extensions: [v.fmt === 'jpg' ? 'jpg' : v.fmt] }], data: url.split(',')[1] });
-    if (p) toast('Exporté : ' + p.split(/[\\/]/).pop());
+    if (p) { toast('Exporté : ' + p.split(/[\\/]/).pop()); if (window.ednid) window.ednid.stat('photodraw_exports', 1); }
   } else out.toBlob(blob => downloadBlob(blob, doc.name + '.' + v.fmt), mime, v.q / 100);
 }
 
@@ -1818,6 +1818,39 @@ function updateStatus() {
 function updateTitle() {
   const t = doc ? `${doc.name}${doc.dirty ? ' •' : ''} — PhotoDraw` : 'PhotoDraw';
   document.title = t; if (api) api.setTitle(t);
+  ednidSync();
+}
+
+/* ======================================================================
+ * Launcher Ednid Factory : « Édite … » chez les amis, carte « Reprendre »
+ * ==================================================================== */
+var ednidKey = null, ednidResumeTimer = null; // var : updateTitle peut tourner avant cette ligne
+function ednidSync() {
+  if (!window.ednid) return;
+  const key = doc ? doc.name : '';
+  if (key !== ednidKey) {
+    ednidKey = key;
+    window.ednid.presence(doc ? { details: `Édite ${doc.name}`, state: `${doc.w} × ${doc.h} px`, startedAt: Date.now() } : null);
+  }
+  // le dernier fichier ouvert ou enregistré (projet .pforge ou image) devient la carte « Reprendre »
+  const file = doc && (doc.path || doc.exportPath);
+  if (!file) return;
+  clearTimeout(ednidResumeTimer);
+  const d = doc;
+  ednidResumeTimer = setTimeout(() => {
+    if (d !== doc) return;
+    let image = '';
+    try {
+      compose();
+      const k = Math.min(1, 256 / Math.max(d.w, d.h));
+      const c = makeCanvas(Math.max(1, Math.round(d.w * k)), Math.max(1, Math.round(d.h * k)));
+      const x = c.getContext('2d');
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(comp, 0, 0, c.width, c.height);
+      image = c.toDataURL('image/jpeg', 0.8);
+    } catch (e) { /* miniature facultative */ }
+    window.ednid.resume({ title: d.name, subtitle: /\.pforge$/i.test(file) ? 'Projet PhotoDraw' : 'Image', path: file, image });
+  }, 1500);
 }
 function refreshAll() { renderLayers(); renderHistory(); renderTabs(); updateStatus(); updateTitle(); requestRender(); }
 
@@ -1845,6 +1878,13 @@ async function requestAppClose() {
   if (api) api.confirmClose(); else window.close();
 }
 window.__pfDirty = () => docs.some(d => d.dirty);
+if (window.ednid && window.EdnidUI) {
+  const accountEl = document.createElement('div');
+  accountEl.id = 'ednidAccount';
+  accountEl.className = 'ednid-account hidden';
+  document.getElementById('menubar').appendChild(accountEl);
+  EdnidUI.init({ accentVars: ['--accent', '--accent2'], accountEl });
+}
 if (api) {
   api.onCloseRequest(requestAppClose);
   api.onOpenPath(async p => { const f = await api.readFile(p); openFileResult(f); });

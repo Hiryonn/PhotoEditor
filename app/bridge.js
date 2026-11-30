@@ -41,5 +41,24 @@
       });
     }
   };
+  // Launcher Ednid Factory (desktop/ednid.go) : même interface que les logiciels Electron
+  let lastPrefs = null;
+  const prefsListeners = [];
+  window.ednid = {
+    prefs: () => call('ednidPrefs').catch(() => null),
+    account: () => call('ednidAccount').catch(() => null),
+    presence: a => call('ednidPresence', a || {}).catch(() => {}),
+    resume: r => call('ednidResume', r || {}).catch(() => {}),
+    stat: (key, add) => call('ednidStat', { key, add }).catch(() => {}),
+    on: (ch, cb) => { if (ch === 'prefs') prefsListeners.push(cb); }
+  };
+  // le thème choisi dans le launcher s'applique en direct : on regarde toutes les 5 s
+  setInterval(async () => {
+    const p = await window.ednid.prefs();
+    const k = JSON.stringify(p);
+    if (p && lastPrefs !== null && k !== lastPrefs) prefsListeners.forEach(cb => cb(p));
+    if (p) lastPrefs = k;
+  }, 5000);
+
   function alertErr(e) { console.error(e); setTimeout(() => alert('Erreur fichier : ' + e.message), 0); }
 })();

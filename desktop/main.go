@@ -116,6 +116,9 @@ func apiHandler(w http.ResponseWriter, r *http.Request) {
 		if !argsUsed {
 			argsUsed = true
 			for _, a := range os.Args[1:] {
+				if p := ednidResumePath(a); p != "" { // « Reprendre » depuis le launcher Ednid Factory
+					a = p
+				}
 				if st, err := os.Stat(a); err == nil && !st.IsDir() {
 					list = append(list, a)
 				}
@@ -290,6 +293,10 @@ func apiHandler(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, map[string]bool{"ok": true})
 
 	default:
+		if strings.HasPrefix(name, "ednid") { // launcher Ednid Factory (ednid.go)
+			ednidAPI(w, name, body)
+			return
+		}
 		http.NotFound(w, r)
 	}
 }

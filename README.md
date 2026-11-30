@@ -49,6 +49,10 @@ au format d'origine ou en PNG/JPEG/WebP, avec un suffixe dans le nom (ex. `_web`
 
 Appuie sur **F1** dans le logiciel pour la liste des raccourcis clavier.
 
+## Avec le launcher Ednid Factory
+
+Lancé depuis le launcher (code dans `desktop/ednid.go`, `app/bridge.js` et `app/ednid-ui.js`) : ton compte Ednid s'affiche à droite de la barre de menus, le thème (sombre ou clair) et la couleur d'accent suivent *Paramètres → Apparence* du launcher, tes amis voient « Édite *nom du document* », le dernier projet ou image ouvert apparaît dans « Reprendre » sur l'accueil du launcher (avec une miniature), et les exports comptent pour les succès Ednid. Sans launcher, rien ne change.
+
 ## Pour les développeurs
 
 ```
