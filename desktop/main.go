@@ -1,4 +1,4 @@
-// Photo Ednid.exe — lanceur autonome.
+// PhotoDraw.exe — lanceur autonome.
 // Embarque l'interface (dossier app/), la sert sur 127.0.0.1 et l'ouvre
 // dans une fenêtre d'application Edge/Chrome. Fournit les dialogues de fichiers natifs.
 package main
@@ -294,18 +294,35 @@ func apiHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// Reprend les actions enregistrées sous les anciens noms du logiciel
+func migrateData() {
+	dir := dataDir()
+	if _, err := os.Stat(filepath.Join(dir, "actions.json")); err == nil {
+		return
+	}
+	base := filepath.Dir(dir)
+	for _, old := range []string{"Photo Ednid", "PhotoEditor", "PixelForge"} {
+		b, err := os.ReadFile(filepath.Join(base, old, "actions.json"))
+		if err == nil {
+			os.MkdirAll(dir, 0755)
+			os.WriteFile(filepath.Join(dir, "actions.json"), b, 0644)
+			return
+		}
+	}
+}
+
 func dataDir() string {
 	if d := os.Getenv("PF_DATA_DIR"); d != "" {
 		return d
 	}
 	if d := os.Getenv("LOCALAPPDATA"); d != "" {
-		return filepath.Join(d, "Photo Ednid")
+		return filepath.Join(d, "PhotoDraw")
 	}
 	d, err := os.UserConfigDir()
 	if err != nil {
 		d = os.TempDir()
 	}
-	return filepath.Join(d, "Photo Ednid")
+	return filepath.Join(d, "PhotoDraw")
 }
 
 func main() {
@@ -313,9 +330,11 @@ func main() {
 	rand.Read(b)
 	token = hex.EncodeToString(b)
 
+	migrateData()
+
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
-		fatal("Impossible de démarrer Photo Ednid : " + err.Error())
+		fatal("Impossible de démarrer PhotoDraw : " + err.Error())
 	}
 	host := ln.Addr().String()
 

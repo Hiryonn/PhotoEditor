@@ -1,4 +1,4 @@
-"""Génère rsrc_windows_amd64.syso : icône + manifeste pour Photo Ednid.exe.
+"""Génère rsrc_windows_amd64.syso : icône + manifeste pour PhotoDraw.exe.
 Usage : python3 make_syso.py icon.png"""
 import io, struct, sys
 from PIL import Image
@@ -11,8 +11,8 @@ for s in sizes:
 
 manifest = b'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="1.0.0.0" processorArchitecture="amd64" name="PhotoEdnid" type="win32"/>
-  <description>Photo Ednid</description>
+  <assemblyIdentity version="1.0.0.0" processorArchitecture="amd64" name="PhotoDraw" type="win32"/>
+  <description>PhotoDraw</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges>
     <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
   </requestedPrivileges></security></trustInfo>

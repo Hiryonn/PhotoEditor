@@ -1,4 +1,4 @@
-/* PhotoEditor — Actions (séquences enregistrées) et traitement par lot */
+/* PhotoDraw — Actions (séquences enregistrées) et traitement par lot */
 'use strict';
 
 const Actions = (() => {
@@ -28,7 +28,7 @@ const Actions = (() => {
   function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
-      const txt = JSON.stringify({ app: 'PhotoEditor', kind: 'actions', actions: list });
+      const txt = JSON.stringify({ app: 'PhotoDraw', kind: 'actions', actions: list });
       try {
         if (api && api.dataSet) await api.dataSet('actions', txt);
         else localStorage.setItem('pf-actions', txt);
@@ -331,13 +331,13 @@ const Actions = (() => {
   /* ---------------- Import / export ---------------- */
   async function exportAction() {
     const a = byId(selected); if (!a) { toast('Sélectionne une action.'); return; }
-    const txt = JSON.stringify({ app: 'PhotoEditor', kind: 'actions', actions: [a] }, null, 1);
+    const txt = JSON.stringify({ app: 'PhotoDraw', kind: 'actions', actions: [a] }, null, 1);
     const name = a.name.replace(/[\\/:*?"<>|]/g, '_') + '.pfaction';
-    if (api) { const p = await api.saveFile({ title: 'Exporter l\'action', defaultPath: name, filters: [{ name: 'Action PhotoEditor', extensions: ['pfaction'] }], data: txt, encoding: 'utf8' }); if (p) toast('Action exportée'); }
+    if (api) { const p = await api.saveFile({ title: 'Exporter l\'action', defaultPath: name, filters: [{ name: 'Action PhotoDraw', extensions: ['pfaction'] }], data: txt, encoding: 'utf8' }); if (p) toast('Action exportée'); }
     else downloadBlob(new Blob([txt], { type: 'application/json' }), name);
   }
   async function importAction() {
-    const files = api ? await api.openFile({ title: 'Importer des actions', filters: [{ name: 'Action PhotoEditor', extensions: ['pfaction'] }] }) : await pickFilesBrowser();
+    const files = api ? await api.openFile({ title: 'Importer des actions', filters: [{ name: 'Action PhotoDraw', extensions: ['pfaction'] }] }) : await pickFilesBrowser();
     for (const f of files) {
       try { importData(JSON.parse(b64ToText(f.base64))); } catch (e) { toast('Fichier d\'action invalide : ' + f.name); }
     }

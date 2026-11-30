@@ -21,7 +21,7 @@ func hidden(cmd *exec.Cmd) *exec.Cmd {
 func fatal(msg string) {
 	user32 := syscall.NewLazyDLL("user32.dll")
 	box := user32.NewProc("MessageBoxW")
-	t, _ := syscall.UTF16PtrFromString("Photo Ednid")
+	t, _ := syscall.UTF16PtrFromString("PhotoDraw")
 	m, _ := syscall.UTF16PtrFromString(msg)
 	box.Call(0, uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(t)), 0x10)
 	os.Exit(1)
@@ -31,7 +31,7 @@ func openWindow(url string) {
 	local := os.Getenv("LOCALAPPDATA")
 	pf := os.Getenv("ProgramFiles")
 	pf86 := os.Getenv("ProgramFiles(x86)")
-	profile := filepath.Join(local, "Photo Ednid", "WebProfile")
+	profile := filepath.Join(local, "PhotoDraw", "WebProfile")
 	os.MkdirAll(profile, 0755)
 
 	candidates := []string{
