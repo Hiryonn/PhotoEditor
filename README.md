@@ -58,9 +58,6 @@ desktop/build.bat recompile PhotoDraw.exe sous Windows (nécessite Go : https://
 desktop/build.sh  idem sous Linux/macOS (ajoute aussi l'icône si Python + Pillow sont installés)
 ```
 
-## Publier une version (launcher Ednid Factory)
+## Publier une nouvelle version
 
-1. Mets le nouveau numéro dans le fichier `VERSION` (ex. `1.0.3`).
-2. Publie le tag correspondant (`v1.0.3`), par exemple en créant une Release sur GitHub.
-3. GitHub construit `PhotoDraw.exe` (script `ednid-build.ps1`) et ajoute `PhotoDraw-win.zip` à la Release.
-   Le résumé de l'action donne les lignes à mettre dans le catalogue du launcher.
+Double-clique sur `publier-logiciel.bat` : il demande le type de version et ce qui change, envoie le tag sur GitHub, attend que le zip soit dans la Release, puis met à jour le catalogue du launcher (version, lien, empreinte SHA-256). Le dossier `ednid-factory` doit être à côté de celui-ci.
