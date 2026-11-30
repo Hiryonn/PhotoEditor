@@ -57,3 +57,10 @@ desktop/          le lanceur PhotoDraw.exe en Go (embarque app/, sert la page en
 desktop/build.bat recompile PhotoDraw.exe sous Windows (nécessite Go : https://go.dev/dl/)
 desktop/build.sh  idem sous Linux/macOS (ajoute aussi l'icône si Python + Pillow sont installés)
 ```
+
+## Publier une version (launcher Ednid Factory)
+
+1. Mets le nouveau numéro dans le fichier `VERSION` (ex. `1.0.3`).
+2. Publie le tag correspondant (`v1.0.3`), par exemple en créant une Release sur GitHub.
+3. GitHub construit `PhotoDraw.exe` (script `ednid-build.ps1`) et ajoute `PhotoDraw-win.zip` à la Release.
+   Le résumé de l'action donne les lignes à mettre dans le catalogue du launcher.
