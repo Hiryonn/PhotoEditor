@@ -19,7 +19,7 @@ if errorlevel 1 (
 )
 if not exist "%EF%\scripts\publier-logiciel.js" (
   echo  [ERREUR] Le dossier ednid-factory est introuvable : %EF%
-  echo  Il doit etre dans le meme dossier GitHub que ce logiciel (ex. Documents\GitHub\ednid-factory).
+  echo  Il doit etre dans le meme dossier GitHub que ce logiciel, ex. Documents\GitHub\ednid-factory.
   echo  Sinon, indique son chemin dans la variable d'environnement EDNID_FACTORY.
   pause
   exit /b 1
